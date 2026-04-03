@@ -4,11 +4,11 @@ import { useState, useEffect } from "react";
 export default function Home() {
   const [dark, setDark] = useState(false);
 
-  // Bug: runs on every render, not just when dark changes
+  // Update body styles when dark mode changes
   useEffect(() => {
     document.body.style.backgroundColor = dark ? "#111" : "#fff";
     document.body.style.color = dark ? "#fff" : "#111";
-  });
+  }, [dark]);
 
   // Inefficient: filter runs on every render unnecessarily
   const cards = [
